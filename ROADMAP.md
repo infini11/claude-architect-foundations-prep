@@ -24,6 +24,7 @@ Source: *Claude Certified Architect – Foundations Exam Guide v1.2* (task state
 Three toolkits: the **`anthropic` SDK** (Messages API, you write the loop), the **Claude Agent SDK**
 (the Claude Code harness as a library: loop, built-in tools, hooks, subagents) and **Claude Code** itself.
 The exam scenarios 1, 3 and 4 are written for the Agent SDK, so it starts right after the hand-made loop and gates.
+Scenarios 1 (steps 7 → 8) and 3 (steps 13a → 13b) are built on both sides, to see what the Agent SDK does for you.
 
 ### Phase A: Claude API foundations (`anthropic` SDK)
 - [x] 1–4 `src/step1..4*` messages, multi-turn, streaming, structured outputs
@@ -47,9 +48,10 @@ The exam scenarios 1, 3 and 4 are written for the Agent SDK, so it starts right 
 - [ ] **11 Validation-retry loop** · `4.4` `4.2` · Pydantic semantic checks (`calculated_total` vs `stated_total`), retry with the error, when retry cannot help, few-shot for varied formats
 - [ ] **12 Batches + human review** · `4.5` `5.5` · Message Batches, `custom_id`, resubmit failures only, SLA math, field confidence, accuracy by document type, stratified sampling
 
-### Phase D: Scenario 3, Multi-Agent Research System (Agent SDK)
-- [ ] **13 Coordinator + subagents** · `1.2` `1.3` `1.6` `2.3` · `AgentDefinition` per subagent, `Task` in the coordinator's `allowed_tools`, context passed explicitly in the prompt, parallel `Task` calls in one response, scoped tools per agent, iterative refinement
-- [ ] **14 Errors + provenance** · `5.3` `5.6` · structured subagent errors (failure type, query, partial results), access failure ≠ empty result, claim→source mapping, conflicts kept and annotated, coverage gaps
+### Phase D: Scenario 3, Multi-Agent Research System (both sides: `anthropic` SDK, then Agent SDK)
+- [ ] **13a Coordinator + subagents by hand** (`anthropic` SDK) · `1.2` `1.3` `1.6` `2.3` · the coordinator gets a `delegate` tool; each call runs a subagent = a fresh `messages.create()` loop with its own system prompt, its own tools and ONLY the context written in its prompt; several `delegate` calls in one response run in parallel (threads), results come back as `tool_result`s
+- [ ] **13b Same system with the Agent SDK** · `1.2` `1.3` `2.3` · `AgentDefinition` per subagent (description, prompt, tools), `Task` in the coordinator's `allowed_tools`, parallel `Task` calls in one response; compare with 13a: what the SDK does for you, what stays your job (decomposition, context passing, tool scoping)
+- [ ] **14 Errors + provenance** (Agent SDK version) · `5.3` `5.6` · structured subagent errors (failure type, query, partial results), access failure ≠ empty result, claim→source mapping, conflicts kept and annotated, coverage gaps
 
 ### Phase E: Scenario 4, Developer Productivity (Agent SDK + MCP)
 - [ ] **15 Codebase explorer** · `2.4` `2.5` `2.2` `1.7` `5.4` · your own standalone MCP server (tools + resources, `isError`), `.mcp.json` with `${ENV}` vs `~/.claude.json`, Read/Grep/Glob/Edit choice, `resume` / `fork_session`, scratchpad files, Explore-style subagents
