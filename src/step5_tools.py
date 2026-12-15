@@ -119,10 +119,42 @@ Identify the customer with get_customer before acting on their orders.
 Escalate to a human when the customer asks for one or when you cannot resolve the case."""
 
 
+# ---------- Business rules enforced in CODE (task statements 1.4 / 1.5) ----------
+# The SYSTEM prompt only ASKS Claude to identify the customer first: Claude follows it
+# most of the time, not always. These checks make the rule a guarantee.
+
+verified_customer_id = None  # set by the CODE when get_customer really found someone
+
+
+def check_policy(name, tool_input):
+    """Run BEFORE a tool: raise PermissionError if the call breaks a business rule."""
+    # Rule 1: no order access and no refund before a verified customer
+    if name in ("lookup_order", "process_refund") and verified_customer_id is None:
+        raise PermissionError("Customer not verified. Call get_customer with the customer's email first.")
+
+    # Rule 2: a customer can only get refunds on their own orders
+    if name == "process_refund":
+        order = ORDERS.get(tool_input["order_id"])
+        if order and order["customer_id"] != verified_customer_id:
+            raise PermissionError("This order does not belong to the verified customer.")
+
+
 def run_tool(name, tool_input):
     """Run the Python function Claude asked for, with the arguments Claude chose."""
+    global verified_customer_id
     print(f"  [tool] {name}({tool_input})")
+
+    # 1. BEFORE: the gate. A PermissionError is caught by chat_with_tools()
+    #    and sent back to Claude as a tool_result with is_error=True.
+    check_policy(name, tool_input)
+
+    # 2. Run the tool (only reached if the gate let it through)
     result = FUNCTIONS[name](**tool_input)
+
+    # 3. AFTER: remember the verification, only if it really succeeded
+    if name == "get_customer" and "error" not in result:
+        verified_customer_id = result["id"]
+
     print(f"  [result] {result}")
     return result
 
