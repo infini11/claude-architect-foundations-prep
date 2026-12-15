@@ -1,6 +1,7 @@
 # claude-architect-foundations-prep
 
 Step-by-step Python kata to learn the Claude Messages API (Claude Architect Foundations prep).
+Exam plan, step by step, mapped to the 6 exam scenarios: [ROADMAP.md](ROADMAP.md).
 The same code runs against the real Anthropic API or a free local model (Ollama behind a LiteLLM proxy).
 
 ![Architecture](assets/image.png)
