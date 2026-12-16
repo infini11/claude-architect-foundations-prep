@@ -35,7 +35,7 @@ Scenarios 1 (steps 7 → 8) and 3 (steps 13a → 13b) are built on both sides, t
   - exam traps: stopping on "has text", parsing "I'm done", an iteration cap as the *main* stop
 
 ### Phase B: Scenario 1, Customer Support Resolution Agent
-- [ ] **6 Tool design + structured errors** (`anthropic` SDK) · `2.1` `2.2` · differentiated descriptions (input formats, examples, when to use vs similar tools); `errorCategory` / `isRetryable`; empty result ≠ failure
+- [x] **6 Tool design + structured errors** (`anthropic` SDK) `src/step6_tool_design.py`, notes in `notes/step6_errors.md` · `2.1` `2.2` · differentiated descriptions (input formats, examples, when to use vs similar tools); `errorCategory` / `isRetryable`; empty result ≠ failure
 - [ ] **7 Enforcement in code** (`anthropic` SDK) · `1.4` `1.5` · gates in `run_tool`
   - [x] no order access / refund before a verified customer, refund only on the customer's own orders (`check_policy`)
   - [ ] refund > $500 blocked → redirected to `escalate_to_human`
