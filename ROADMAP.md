@@ -36,10 +36,11 @@ Scenarios 1 (steps 7 → 8) and 3 (steps 13a → 13b) are built on both sides, t
 
 ### Phase B: Scenario 1, Customer Support Resolution Agent
 - [x] **6 Tool design + structured errors** (`anthropic` SDK) `src/step6_tool_design.py`, notes in `notes/step6_errors.md` · `2.1` `2.2` · differentiated descriptions (input formats, examples, when to use vs similar tools); `errorCategory` / `isRetryable`; empty result ≠ failure
-- [ ] **7 Enforcement in code** (`anthropic` SDK) · `1.4` `1.5` · gates in `run_tool`
+- [x] **7 Enforcement in code** (`anthropic` SDK) `src/step7_enforcement.py` · `1.4` `1.5` · gates in `run_tool`
   - [x] no order access / refund before a verified customer, refund only on the customer's own orders (`check_policy`)
-  - [ ] refund > $500 blocked → redirected to `escalate_to_human`
-  - [ ] normalize heterogeneous tool data (Unix timestamps, ISO 8601, numeric status codes) after the tool runs
+  - [x] refund > $500 blocked → redirected to `escalate_to_human` (limit on the total per order: no split refunds)
+  - [x] normalize heterogeneous tool data (Unix timestamps, ISO 8601, numeric status codes, cents) after the tool runs
+  - [x] `create_support_ticket` vs `escalate_to_human`: descriptions that tell two similar tools apart (`2.1`)
 - [ ] **8 Port the support agent to the Agent SDK** · `1.5` `2.4` · tools as an in-process MCP server (`@tool`, `create_sdk_mcp_server`, names `mcp__support__*`), `check_policy` becomes a `PreToolUse` hook (`deny` + reason), normalization and verification tracking in `PostToolUse`; compare with step 7
 - [ ] **9 Escalation + context** (Agent SDK) · `5.1` `5.2` `1.4` · explicit escalation criteria + few-shot, honor "I want a human" at once, multiple matches → ask for an identifier, structured handoff (customer id, root cause, amount, recommended action), "case facts" block, trim verbose tool outputs
 
