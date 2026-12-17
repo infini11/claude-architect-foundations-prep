@@ -41,7 +41,7 @@ Scenarios 1 (steps 7 → 8) and 3 (steps 13a → 13b) are built on both sides, t
   - [x] refund > $500 blocked → redirected to `escalate_to_human` (limit on the total per order: no split refunds)
   - [x] normalize heterogeneous tool data (Unix timestamps, ISO 8601, numeric status codes, cents) after the tool runs
   - [x] `create_support_ticket` vs `escalate_to_human`: descriptions that tell two similar tools apart (`2.1`)
-- [ ] **8 Port the support agent to the Agent SDK** · `1.5` `2.4` · tools as an in-process MCP server (`@tool`, `create_sdk_mcp_server`, names `mcp__support__*`), `check_policy` becomes a `PreToolUse` hook (`deny` + reason), normalization and verification tracking in `PostToolUse`; compare with step 7
+- [x] **8 Port the support agent to the Agent SDK** `src/step8_agent_sdk.py` · `1.5` `2.4` · tools as an in-process MCP server (`@tool`, `create_sdk_mcp_server`, names `mcp__support__*`), `check_policy` becomes a `PreToolUse` hook (`deny` + reason), normalization and verification tracking in `PostToolUse`; compare with step 7
 - [ ] **9 Escalation + context** (Agent SDK) · `5.1` `5.2` `1.4` · explicit escalation criteria + few-shot, honor "I want a human" at once, multiple matches → ask for an identifier, structured handoff (customer id, root cause, amount, recommended action), "case facts" block, trim verbose tool outputs
 
 ### Phase C: Scenario 6, Structured Data Extraction (`anthropic` SDK)
